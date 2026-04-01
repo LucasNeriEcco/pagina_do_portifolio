@@ -1,0 +1,31 @@
+{
+  "locked": true,
+  "name": "Lucas Neri Ecco",
+  "title": "Engenheiro da Computação",
+  "tagline": "Paga nois que nois é bom",
+  "about": "sei la",
+  "photo": "/uploads/profile.jpg",
+  "email": "lucas.neri.ecco.2020@gmail.com",
+  "linkedin": "https://br.linkedin.com/",
+  "github": "https://github.com/LucasNeriEcco",
+  "website": "http://localhost:8000/",
+  "experiences": [],
+  "education": [
+    {
+      "institution": "Fastech",
+      "degree": "Engenharia da Computação",
+      "period": "2025 - 2030",
+      "location": "Sinop / MT",
+      "description": ""
+    }
+  ],
+  "projects": [
+    {
+      "name": "Simulador F1",
+      "technologies": "Python, C++, C# e muita fé",
+      "link": "https://github.com/LucasNeriEcco/Simulador-F1",
+      "description": "É um simulador de F1 com acessibilidade para pessoas com deficiência motora"
+    }
+  ],
+  "skills": []
+}

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfólio</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      const t = localStorage.getItem('pf-theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- LAVA BACKGROUND -->
+  <div class="lava-bg" aria-hidden="true">
+    <div class="lava-blob blob-1"></div>
+    <div class="lava-blob blob-2"></div>
+    <div class="lava-blob blob-3"></div>
+    <div class="lava-blob blob-4"></div>
+    <div class="lava-blob blob-5"></div>
+    <div class="lava-blob blob-6"></div>
+  </div>
+
+  <!-- MODAL SENHA -->
+  <div id="modal-overlay" class="hidden">
+    <div id="modal">
+      <button class="modal-close" id="modal-cancel" type="button" aria-label="Fechar">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+      </button>
+      <div class="modal-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1a5 5 0 0 0-5 5v3H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V11a2 2 0 0 0-2-2h-2V6a5 5 0 0 0-5-5zm-3 5a3 3 0 0 1 6 0v3H9V6zm3 9a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/></svg>
+      </div>
+      <h2>Acesso Administrativo</h2>
+      <p>Digite a senha para editar o portfólio.</p>
+      <input type="password" id="admin-password" placeholder="Senha" autocomplete="current-password" />
+      <div id="modal-error" class="hidden">Senha incorreta. Tente novamente.</div>
+      <button id="modal-confirm" class="btn-primary btn-full">Entrar</button>
+    </div>
+  </div>
+
+  <!-- MODO EDIÇÃO -->
+  <div id="edit-mode" class="hidden">
+    <div class="edit-topbar">
+      <div class="edit-topbar-left">
+        <span class="edit-dot"></span>
+        <span>Modo de Edição</span>
+      </div>
+      <button id="cancel-edit-btn" class="btn-ghost">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        Cancelar
+      </button>
+    </div>
+    <div class="edit-container">
+      <header class="edit-header">
+        <h1>Editar Portfólio</h1>
+        <p>Preencha as informações abaixo e salve para publicar.</p>
+      </header>
+
+      <form id="portfolio-form">
+
+        <section class="form-section">
+          <h2 class="section-title">Informações Principais</h2>
+          <div class="form-grid">
+            <div class="form-group span-2">
+              <label>Foto de Perfil</label>
+              <div class="photo-upload-area" id="photo-upload-area">
+                <img id="photo-preview" class="hidden" src="" alt="Preview" />
+                <div id="photo-placeholder">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-5.33 0-8 2.67-8 4v1h16v-1c0-1.33-2.67-4-8-4z"/></svg>
+                  <p>Clique para enviar foto</p>
+                  <span>JPG, PNG ou WebP</span>
+                </div>
+                <input type="file" id="photo-input" accept="image/jpeg,image/png,image/webp" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="f-name">Nome Completo *</label>
+              <input type="text" id="f-name" placeholder="Ex: Lucas Silva" required />
+            </div>
+            <div class="form-group">
+              <label for="f-title">Título Profissional *</label>
+              <input type="text" id="f-title" placeholder="Ex: Engenheiro de Software" required />
+            </div>
+            <div class="form-group span-2">
+              <label for="f-tagline">Tagline</label>
+              <input type="text" id="f-tagline" placeholder="Ex: Transformando ideias em código." />
+            </div>
+            <div class="form-group span-2">
+              <label for="f-about">Sobre Mim</label>
+              <textarea id="f-about" rows="5" placeholder="Fale sobre você, sua trajetória e objetivos..."></textarea>
+            </div>
+          </div>
+        </section>
+
+        <section class="form-section">
+          <h2 class="section-title">Contato & Redes Sociais</h2>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="f-email">E-mail</label>
+              <input type="email" id="f-email" placeholder="seu@email.com" />
+            </div>
+            <div class="form-group">
+              <label for="f-linkedin">LinkedIn</label>
+              <input type="url" id="f-linkedin" placeholder="https://linkedin.com/in/seuperfil" />
+            </div>
+            <div class="form-group">
+              <label for="f-github">GitHub</label>
+              <input type="url" id="f-github" placeholder="https://github.com/seuusuario" />
+            </div>
+            <div class="form-group">
+              <label for="f-website">Site Pessoal</label>
+              <input type="url" id="f-website" placeholder="https://seusite.com" />
+            </div>
+          </div>
+        </section>
+
+        <section class="form-section">
+          <h2 class="section-title">Experiências Profissionais</h2>
+          <div id="experiences-list"></div>
+          <button type="button" class="btn-add" onclick="addItem('experiences')">+ Adicionar Experiência</button>
+        </section>
+
+        <section class="form-section">
+          <h2 class="section-title">Formação Acadêmica</h2>
+          <div id="education-list"></div>
+          <button type="button" class="btn-add" onclick="addItem('education')">+ Adicionar Formação</button>
+        </section>
+
+        <section class="form-section">
+          <h2 class="section-title">Projetos</h2>
+          <div id="projects-list"></div>
+          <button type="button" class="btn-add" onclick="addItem('projects')">+ Adicionar Projeto</button>
+        </section>
+
+        <section class="form-section">
+          <h2 class="section-title">Habilidades</h2>
+          <p class="section-hint">Digite e pressione Enter ou vírgula para adicionar.</p>
+          <div id="skills-tags-container">
+            <div id="skills-tags"></div>
+            <input type="text" id="skills-input" placeholder="Ex: Python, React..." />
+          </div>
+        </section>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-save">Salvar e Publicar</button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- MODO VISUALIZAÇÃO -->
+  <div id="view-mode" class="hidden">
+
+    <nav id="v-nav">
+      <a class="nav-brand" href="#v-hero" id="nav-name"></a>
+      <div class="nav-links" id="nav-links">
+        <a href="#v-about-section"   class="nav-link hidden" data-section="v-about-section">Sobre</a>
+        <a href="#v-exp-section"     class="nav-link hidden" data-section="v-exp-section">Experiência</a>
+        <a href="#v-edu-section"     class="nav-link hidden" data-section="v-edu-section">Formação</a>
+        <a href="#v-proj-section"    class="nav-link hidden" data-section="v-proj-section">Projetos</a>
+        <a href="#v-skills-section"  class="nav-link hidden" data-section="v-skills-section">Habilidades</a>
+        <a href="#v-contact-section" class="nav-link hidden" data-section="v-contact-section">Contato</a>
+      </div>
+      <div class="nav-actions">
+        <button id="theme-toggle" class="btn-icon-nav" title="Alternar tema" aria-label="Alternar tema">
+          <svg id="icon-sun" class="theme-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 7a5 5 0 1 0 0 10A5 5 0 0 0 12 7zm0-5a1 1 0 0 1 1 1v1a1 1 0 0 1-2 0V3a1 1 0 0 1 1-1zm0 17a1 1 0 0 1 1 1v1a1 1 0 0 1-2 0v-1a1 1 0 0 1 1-1zM4.22 5.64a1 1 0 0 1 1.41-1.41l.71.7a1 1 0 0 1-1.41 1.42l-.71-.71zm13.44 12.72a1 1 0 0 1 1.41-1.41l.71.7a1 1 0 0 1-1.41 1.42l-.71-.71zM3 11a1 1 0 0 1 0 2H2a1 1 0 0 1 0-2h1zm19 0a1 1 0 0 1 0 2h-1a1 1 0 0 1 0-2h1zM5.64 18.36a1 1 0 0 1-1.42-1.42l.71-.7a1 1 0 1 1 1.41 1.41l-.7.71zm12.72-13.44a1 1 0 0 1-1.42-1.42l.71-.7a1 1 0 1 1 1.41 1.41l-.7.71z"/></svg>
+          <svg id="icon-moon" class="theme-icon hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
+        </button>
+        <button id="edit-btn" class="btn-edit-nav" title="Editar portfólio">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zm17.71-10.46a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+          <span>Editar</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <section id="v-hero" class="hero">
+      <div class="hero-content">
+        <div class="hero-photo-wrapper" data-anim>
+          <div class="hero-photo-ring"></div>
+          <img id="v-photo" src="" alt="Foto de perfil" class="hero-photo hidden" />
+          <div id="v-photo-placeholder" class="hero-photo-placeholder">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-5.33 0-8 2.67-8 4v1h16v-1c0-1.33-2.67-4-8-4z"/></svg>
+          </div>
+        </div>
+        <div class="hero-text">
+          <p class="hero-greeting" data-anim style="--ad:.1s">Olá, eu sou</p>
+          <h1 id="v-name" class="hero-name" data-anim style="--ad:.2s"></h1>
+          <p id="v-title" class="hero-title" data-anim style="--ad:.3s"></p>
+          <p id="v-tagline" class="hero-tagline" data-anim style="--ad:.4s"></p>
+          <div id="v-socials" class="hero-socials" data-anim style="--ad:.5s"></div>
+        </div>
+      </div>
+      <a class="hero-scroll" id="hero-scroll-btn" href="#v-about-section" aria-label="Rolar para baixo">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M7 10l5 5 5-5z"/></svg>
+      </a>
+    </section>
+
+    <!-- SOBRE -->
+    <section id="v-about-section" class="section hidden">
+      <div class="container">
+        <h2 class="view-section-title" data-anim>Sobre Mim</h2>
+        <p id="v-about" class="about-text" data-anim style="--ad:.12s"></p>
+      </div>
+    </section>
+
+    <!-- EXPERIÊNCIAS -->
+    <section id="v-exp-section" class="section alt hidden">
+      <div class="container">
+        <h2 class="view-section-title" data-anim>Experiências</h2>
+        <div id="v-experiences" class="timeline"></div>
+      </div>
+    </section>
+
+    <!-- FORMAÇÃO -->
+    <section id="v-edu-section" class="section hidden">
+      <div class="container">
+        <h2 class="view-section-title" data-anim>Formação</h2>
+        <div id="v-education" class="timeline"></div>
+      </div>
+    </section>
+
+    <!-- PROJETOS -->
+    <section id="v-proj-section" class="section alt hidden">
+      <div class="container">
+        <h2 class="view-section-title" data-anim>Projetos</h2>
+        <div id="v-projects" class="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- HABILIDADES -->
+    <section id="v-skills-section" class="section hidden">
+      <div class="container">
+        <h2 class="view-section-title" data-anim>Habilidades</h2>
+        <div id="v-skills" class="skills-cloud"></div>
+      </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section id="v-contact-section" class="section alt hidden">
+      <div class="container">
+        <h2 class="view-section-title" data-anim>Contato</h2>
+        <div id="v-contact" class="contact-grid"></div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>Feito com <span class="heart">♥</span></p>
+    </footer>
+
+  </div>
+
+  <!-- TELA VAZIA -->
+  <div id="empty-state" class="hidden">
+    <div class="empty-content">
+      <div class="empty-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M20 6h-2.18c.07-.44.18-.86.18-1a3 3 0 0 0-6 0c0 .14.11.56.18 1H10a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zm-7-1a1 1 0 0 1 2 0c0 .37-.39 1-.77 1.5A3.31 3.31 0 0 1 13 5zm7 15H10V8h10z"/></svg>
+      </div>
+      <h2>Portfólio não configurado</h2>
+      <p>Crie seu portfólio profissional agora mesmo.</p>
+      <button class="btn-primary btn-large" onclick="openEdit()">Criar Portfólio</button>
+    </div>
+  </div>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
